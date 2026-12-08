@@ -68,9 +68,48 @@ jobs:
           path: dist/*.deb
           if-no-files-found: error
 
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk python3-venv
+
+      - name: Setup venv
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --upgrade pip
+          /tmp/venv/bin/pip install "liquidctl>=1.14" pyinstaller
+
+      - name: Run tests
+        run: /tmp/venv/bin/python -m unittest discover -s tests -v
+
+      - name: Build GUI binary
+        run: /tmp/venv/bin/pyinstaller --clean --noconfirm packaging/corsair-fan-control.spec
+
+      - name: Build CLI binary
+        run: /tmp/venv/bin/pyinstaller --clean --noconfirm packaging/corsair-fanctl-cli.spec
+
+      - name: Rename for release
+        run: |
+          mv dist/CorsairFanControl dist/CorsairFanControl-linux-x64
+          mv dist/corsair-fanctl-cli dist/corsair-fanctl-cli-linux-x64
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CorsairFanControl-linux-x64
+          path: |
+            dist/CorsairFanControl-linux-x64
+            dist/corsair-fanctl-cli-linux-x64
+          if-no-files-found: error
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-windows, build-deb]
+    needs: [build-windows, build-deb, build-linux]
     runs-on: ubuntu-latest
     steps:
       - name: Download artifacts
@@ -81,7 +120,9 @@ jobs:
       - name: Flatten + checksums
         run: |
           mkdir -p /tmp/assets
-          for d in release-assets/CorsairFanControl-windows-x64 release-assets/corsair-fan-control-deb; do
+          for d in release-assets/CorsairFanControl-windows-x64 \
+                   release-assets/corsair-fan-control-deb \
+                   release-assets/CorsairFanControl-linux-x64; do
             [ -d "$d" ] && cp -f "$d"/* /tmp/assets/ || true
           done
           cd /tmp/assets

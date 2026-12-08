@@ -38,8 +38,10 @@ Single Windows 10/11 executable. No accounts, no telemetry, no bloat.
 ## Get the executable
 
 **Ready-made binaries:** [GitHub Releases](https://github.com/siddagivers/FanControl/releases)
-— `CorsairFanControl.exe` + `corsair-fanctl-cli.exe` (Windows) and
-`corsair-fan-control_*_all.deb` (Debian/Ubuntu), plus `SHA256SUMS.txt`.
+— `CorsairFanControl.exe` + `corsair-fanctl-cli.exe` (Windows),
+`corsair-fan-control_*_all.deb` (Debian/Ubuntu package), and standalone
+`CorsairFanControl-linux-x64` / `corsair-fanctl-cli-linux-x64` binaries
+(nothing to install), plus `SHA256SUMS.txt`.
 
 ### Option A — download from GitHub Actions (no Python needed)
 
@@ -70,7 +72,7 @@ python -m corsair_fanctl            :: opens the GUI
 ### Option D — Debian / Ubuntu package (.deb)
 
 ```bash
-sudo apt install ./corsair-fan-control_1.0.0_all.deb
+sudo apt install ./corsair-fan-control_1.1.0_all.deb
 corsair-fanctl                      # launches the GUI
 ```
 
@@ -82,8 +84,13 @@ USB device (so no root is needed at runtime). Dependencies (`python3`,
 Build it yourself from a checkout (no root needed):
 
 ```bash
-./build_deb.sh            # -> dist/corsair-fan-control_1.0.0_all.deb
+./build_deb.sh            # -> dist/corsair-fan-control_1.1.0_all.deb
 ```
+
+**Standalone Linux binary (no install):** download `CorsairFanControl-linux-x64`
+(from Releases), `chmod +x` and run. For non-root USB access install the udev
+rules once: `sudo cp packaging/linux/99-corsair-fan-control.rules
+/etc/udev/rules.d/ && sudo udevadm control --reload`.
 
 ## First run
 
