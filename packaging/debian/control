@@ -1,5 +1,5 @@
 Package: corsair-fan-control
-Version: 1.1.0
+Version: @VERSION@
 Section: utils
 Priority: optional
 Architecture: all
