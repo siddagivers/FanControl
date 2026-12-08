@@ -37,6 +37,10 @@ Single Windows 10/11 executable. No accounts, no telemetry, no bloat.
 
 ## Get the executable
 
+**Ready-made binaries:** [GitHub Releases](https://github.com/siddagivers/FanControl/releases)
+— `CorsairFanControl.exe` + `corsair-fanctl-cli.exe` (Windows) and
+`corsair-fan-control_*_all.deb` (Debian/Ubuntu), plus `SHA256SUMS.txt`.
+
 ### Option A — download from GitHub Actions (no Python needed)
 
 1. Fork/push this repo to GitHub (the bundled workflow builds automatically).
@@ -61,6 +65,24 @@ Result: `dist\CorsairFanControl.exe` (GUI) and `dist\corsair-fanctl-cli.exe`
 ```bat
 pip install "liquidctl>=1.14"
 python -m corsair_fanctl            :: opens the GUI
+```
+
+### Option D — Debian / Ubuntu package (.deb)
+
+```bash
+sudo apt install ./corsair-fan-control_1.0.0_all.deb
+corsair-fanctl                      # launches the GUI
+```
+
+The package installs to `/opt/corsair-fan-control`, adds the `corsair-fanctl`
+command, a desktop entry + icon, and the **udev rules** for the Commander Core
+USB device (so no root is needed at runtime). Dependencies (`python3`,
+`python3-tk`, `liquidctl >= 1.14`) are resolved by apt.
+
+Build it yourself from a checkout (no root needed):
+
+```bash
+./build_deb.sh            # -> dist/corsair-fan-control_1.0.0_all.deb
 ```
 
 ## First run

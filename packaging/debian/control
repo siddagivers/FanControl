@@ -1,0 +1,19 @@
+Package: corsair-fan-control
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-tk, liquidctl (>= 1.14)
+Recommends: udev
+Maintainer: Sid Dagivers <108515951+siddagivers@users.noreply.github.com>
+Description: Free open-source fan control for Corsair AIO coolers
+ An iCUE replacement for Corsair liquid coolers that connect through a
+ Commander Core / Commander Core XT / Commander ST controller (iCUE H100i /
+ H115i / H150i / H170i ELITE series and similar).
+ .
+ Reads all sensors (coolant and probe temperatures, pump and fan RPMs) and
+ controls fans based on coolant temperature, with hardware fan curves stored
+ in the controller, fan-curve templates, a drag-and-drop curve editor,
+ manual duty sliders, a history chart and a failsafe.
+ .
+ Single-file GUI built on liquidctl (GPL-3.0). No accounts, no telemetry.

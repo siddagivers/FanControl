@@ -50,6 +50,7 @@ class FanControlApp:
         root.title("Corsair Fan Control")
         root.configure(bg=BG)
         root.minsize(1000, 680)
+        root.geometry("1180x780")
         self._setup_style()
 
         self._slider_drag = {}
@@ -221,7 +222,7 @@ class FanControlApp:
             scale = tk.Scale(sf, from_=0, to=100, orient="horizontal", showvalue=0,
                              sliderrelief="flat", bd=0, highlightthickness=0,
                              bg=PANEL, troughcolor=PANEL2, activebackground=ACCENT,
-                             fg=TEXT, selectcolor=PANEL2)
+                             fg=TEXT)
             scale.pack(side="left", fill="x", expand=True)
             val = tk.Label(sf, text="–", bg=PANEL, fg=TEXT, width=5, anchor="e",
                            font=("Consolas", 10))

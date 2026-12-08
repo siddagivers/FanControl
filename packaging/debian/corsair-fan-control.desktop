@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Corsair Fan Control
+GenericName=Fan control
+Comment=Free open-source fan control for Corsair AIO coolers (iCUE replacement)
+Exec=corsair-fanctl
+Icon=corsair-fan-control
+Terminal=false
+Categories=HardwareSettings;Utility;System;
+Keywords=corsair;fan;coolant;aio;icue;temperature;
+StartupNotify=false
+StartupWMClass=corsair-fan-control

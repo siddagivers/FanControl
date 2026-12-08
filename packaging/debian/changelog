@@ -1,0 +1,6 @@
+corsair-fan-control (@VERSION@) unstable; urgency=medium
+
+  * Initial Debian package: GUI + CLI, udev rules for the Corsair
+    Commander Core / ST USB HID devices, desktop entry and icon.
+
+ -- Sid Dagivers <108515951+siddagivers@users.noreply.github.com>  Mon, 08 Dec 2026 12:00:00 +0000

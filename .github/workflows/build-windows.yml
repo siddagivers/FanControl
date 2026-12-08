@@ -1,10 +1,14 @@
-name: Build Windows exe
+name: Build
 
 on:
   push:
     branches: [main, master]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -38,3 +42,55 @@ jobs:
             dist/CorsairFanControl.exe
             dist/corsair-fanctl-cli.exe
           if-no-files-found: error
+
+  build-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install icon dependency
+        run: python -m pip install pillow
+
+      - name: Build .deb
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          if [ "$VER" = "$GITHUB_REF_NAME" ]; then VER=1.0.0; fi
+          chmod +x build_deb.sh && ./build_deb.sh "$VER"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: corsair-fan-control-deb
+          path: dist/*.deb
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-windows, build-deb]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+
+      - name: Flatten + checksums
+        run: |
+          mkdir -p /tmp/assets
+          for d in release-assets/CorsairFanControl-windows-x64 release-assets/corsair-fan-control-deb; do
+            [ -d "$d" ] && cp -f "$d"/* /tmp/assets/ || true
+          done
+          cd /tmp/assets
+          sha256sum * > SHA256SUMS.txt
+          ls -la
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: /tmp/assets/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true

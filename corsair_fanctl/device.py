@@ -64,7 +64,8 @@ class CoolerDevice:
         except OSError as exc:
             raise DeviceError(
                 f"could not open the device ({exc}). On Linux this usually means "
-                "missing permissions: run with sudo or install extra/99-corsair-fan-control.rules"
+                "missing permissions: run with sudo or install the udev rules "
+                "(packaging/linux/99-corsair-fan-control.rules, or the .deb package)"
             ) from exc
         try:
             status = self.dev.initialize()
